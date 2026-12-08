@@ -1,0 +1,119 @@
+
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CertiChain | Digital Certificate Verification</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="brand">
+            <span class="brand-icon">C</span>
+            <span>CertiChain</span>
+        </div>
+
+        <button id="connectWallet" class="wallet-btn">
+            Connect Wallet
+        </button>
+    </nav>
+
+    <main class="container">
+
+        <section class="hero">
+            <span class="tag">BLOCKCHAIN CERTIFICATE SYSTEM</span>
+            <h1>Digital Certificate <span>Verification</span></h1>
+            <p>
+                Sistem verifikasi sertifikat digital yang transparan,
+                aman, dan terdesentralisasi menggunakan teknologi blockchain.
+            </p>
+
+            <div id="walletStatus" class="wallet-status">
+                Wallet belum terhubung
+            </div>
+        </section>
+
+        <section class="stats">
+            <div class="stat-card">
+                <span>Total Sertifikat</span>
+                <h2 id="totalCertificates">-</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Status Blockchain</span>
+                <h2 id="networkStatus">Belum terhubung</h2>
+            </div>
+
+            <div class="stat-card">
+                <span>Wallet</span>
+                <h2 id="walletAddress">-</h2>
+            </div>
+        </section>
+
+        <section class="content-grid">
+
+            <div class="card">
+                <h2>Register Certificate</h2>
+                <p class="description">
+                    Form pendaftaran sertifikat oleh admin.
+                </p>
+
+                <form id="registerForm">
+                    <label>Nama Penerima</label>
+                    <input type="text" id="recipientName"
+                        placeholder="Masukkan nama penerima" required>
+
+                    <label>Nama Sertifikat</label>
+                    <input type="text" id="certificateName"
+                        placeholder="Masukkan nama sertifikat" required>
+
+                    <label>Tanggal Terbit</label>
+                    <input type="date" id="issueDate" required>
+
+                    <label>IPFS CID</label>
+                    <input type="text" id="ipfsCID"
+                        placeholder="CID dokumen dari IPFS" required>
+
+                    <button type="submit" class="primary-btn">
+                        Register Certificate
+                    </button>
+                </form>
+            </div>
+
+            <div class="card">
+                <h2>Verify Certificate</h2>
+                <p class="description">
+                    Periksa keaslian sertifikat menggunakan ID.
+                </p>
+
+                <form id="verifyForm">
+                    <label>Certificate ID</label>
+                    <input type="number" id="certificateId"
+                        placeholder="Contoh: 1" min="1" required>
+
+                    <button type="submit" class="verify-btn">
+                        Verify Certificate
+                    </button>
+                </form>
+
+                <div id="verificationResult" class="result">
+                    Hasil verifikasi akan muncul di sini.
+                </div>
+            </div>
+
+        </section>
+
+        <footer>
+            <p>© 2026 CertiChain - Blockchain Digital Certificate</p>
+            <p>Developed for Blockchain Final Project</p>
+        </footer>
+
+    </main>
+
+    <script src="https://cdn.jsdelivr.net/npm/ethers@6.13.5/dist/ethers.umd.min.js"></script>
+    <script src="app.js"></script>
+
+</body>
+</html>
